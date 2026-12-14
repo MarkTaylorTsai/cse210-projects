@@ -1,41 +1,14 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prep.Prep2;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Console.Write("What is your grade percentage?(do not include the sign %) ");
-        string grade_string = Console.ReadLine();
-        int grade = int.Parse(grade_string);
+        int grade = ConsoleInput.ReadInt("What is your grade percentage? (do not include the % sign) ", 0, 100);
 
-        if (grade >= 90)
-        {
-            Console.WriteLine($"Your grade is A!");
-        }
-        else if (grade >= 80)
-        {
-            Console.WriteLine($"Your grade is B!");
-        }
-        else if (grade >= 70)
-        {
-            Console.WriteLine($"Your grade is C!");
-        }
-        else if (grade >= 60)
-        {
-            Console.WriteLine($"Your grade is D!");
-        }
-        else
-        {
-            Console.WriteLine($"Your grade is F!");
-        }
-
-        if (!(grade < 60))
-        {
-            Console.WriteLine("You passed!");
-        }
-        else
-        {
-            Console.WriteLine("Gotta try harder next time kid!");
-        }
+        Console.WriteLine($"Your grade is {Grades.GetLetterGrade(grade)}!");
+        Console.WriteLine(Grades.HasPassed(grade) ? "You passed!" : "Gotta try harder next time kid!");
     }
 }

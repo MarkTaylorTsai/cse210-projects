@@ -1,13 +1,14 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prep.Prep1;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Console.Write("What is your first name? ");
-        string first_name = Console.ReadLine();
-        Console.Write("What is your last name? ");
-        string last_name = Console.ReadLine();
-        Console.WriteLine($"Your name is {first_name} {last_name}.");
+        string firstName = ConsoleInput.ReadLine("What is your first name? ").Trim();
+        string lastName = ConsoleInput.ReadLine("What is your last name? ").Trim();
+        Console.WriteLine();
+        Console.WriteLine(NameFormatter.Format(firstName, lastName));
     }
 }

@@ -1,16 +1,21 @@
-using System;
+namespace Cse210.Prepare.Learning04;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
+        Assignment assignment = new Assignment("Samuel Bennett", "Multiplication");
+        Console.WriteLine(assignment.GetSummary());
+        Console.WriteLine();
+
         MathAssignment mathAssignment = new MathAssignment("Roberto Rodriguez", "Fractions", "7.3", "8-19");
         Console.WriteLine(mathAssignment.GetSummary());
         Console.WriteLine(mathAssignment.GetHomeworkList());
 
-        WriteAssignment writeAssignment = new WriteAssignment("Mary Waters", "European History", "The Causes of World War II");
-        Console.WriteLine(writeAssignment.GetSummary());
-        Console.WriteLine(writeAssignment.GetWritingInformation());
+        Console.WriteLine();
 
+        WritingAssignment writingAssignment = new WritingAssignment("Mary Waters", "European History", "The Causes of World War II");
+        Console.WriteLine(writingAssignment.GetSummary());
+        Console.WriteLine(writingAssignment.GetWritingInformation());
     }
 }

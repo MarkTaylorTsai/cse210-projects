@@ -1,44 +1,44 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prove.Develop04;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Activity selectedActivity = null;
-
         while (true)
         {
+            ConsoleInput.Clear();
             Console.WriteLine("Mindfulness Program");
             Console.WriteLine("Choose an activity to perform:");
             Console.WriteLine("1. Breathing Activity");
             Console.WriteLine("2. Reflection Activity");
             Console.WriteLine("3. Listing Activity");
             Console.WriteLine("4. Exit");
-            Console.Write("Enter your choice: ");
 
-            string choice = Console.ReadLine();
-
-            switch (choice)
+            string choice = ConsoleInput.ReadLine("Enter your choice: ").Trim();
+            if (choice == "4")
             {
-                case "1":
-                    selectedActivity = new BreathingActivity();
-                    break;
-                case "2":
-                    selectedActivity = new ReflectionActivity();
-                    break;
-                case "3":
-                    selectedActivity = new ListingActivity();
-                    break;
-                case "4":
-                    Console.WriteLine("Exiting program. Thank you for participating in the mindfulness exercises!");
-                    return;
-                default:
-                    Console.WriteLine("Invalid choice. Please enter a number between 1 and 4.");
-                    continue;
+                Console.WriteLine("Exiting program. Thank you for participating in the mindfulness exercises!");
+                return;
             }
 
-            selectedActivity?.ExecuteActivity();
-        }
+            Activity? selectedActivity = choice switch
+            {
+                "1" => new BreathingActivity(),
+                "2" => new ReflectionActivity(),
+                "3" => new ListingActivity(),
+                _ => null,
+            };
 
+            if (selectedActivity is null)
+            {
+                Console.WriteLine("Invalid choice. Please enter a number between 1 and 4.");
+                Thread.Sleep(1500);
+                continue;
+            }
+
+            selectedActivity.ExecuteActivity();
+        }
     }
 }

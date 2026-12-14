@@ -1,20 +1,19 @@
-using System;
+using System.Text.Json.Serialization;
 
-namespace PersonalAssistance.TaskManager1
+namespace PersonalAssistance.Tasks;
+
+public class AcademicTask : ScheduledTask
 {
-    public class AcademicTask : Task
+    [JsonConstructor]
+    public AcademicTask(string title, string description, DateTime scheduledTime, string courseName)
+        : base(title, description, scheduledTime)
     {
-        public string CourseName { get; set; }
-
-        public AcademicTask(string title, string description, DateTime scheduledTime, string courseName)
-            : base(title, description, scheduledTime)
-        {
-            CourseName = courseName;
-        }
-
-        public override void DisplayTaskDetails()
-        {
-            Console.WriteLine($"Academic Task: {Title}, Course: {CourseName}, Scheduled: {ScheduledTime}");
-        }
+        CourseName = courseName.Trim();
     }
+
+    public string CourseName { get; }
+
+    public override string Category => "Academic";
+
+    public override string GetDetails() => $"{base.GetDetails()} (Course: {CourseName})";
 }

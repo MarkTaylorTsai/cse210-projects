@@ -1,3 +1,5 @@
+namespace Cse210.Prepare.Learning04;
+
 public class Assignment
 {
     private string studentName;
@@ -7,6 +9,11 @@ public class Assignment
     {
         this.studentName = studentName;
         this.topic = topic;
+    }
+
+    public string GetStudentName()
+    {
+        return studentName;
     }
 
     public string GetSummary()

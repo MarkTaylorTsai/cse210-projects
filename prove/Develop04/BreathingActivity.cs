@@ -1,34 +1,43 @@
-using System;
-using System.Threading;
+namespace Cse210.Prove.Develop04;
 
 public class BreathingActivity : Activity
 {
-    public BreathingActivity() : base("Breathing Activity", "This activity will help you relax by walking you through breathing in and out slowly. Clear your mind and focus on your breathing.")
+    public const int BreathInSeconds = 4;
+    public const int BreathOutSeconds = 6;
+
+    public BreathingActivity()
+        : base("Breathing Activity", "This activity will help you relax by walking you through breathing in and out slowly. Clear your mind and focus on your breathing.")
     {
+    }
+
+    /// <summary>
+    /// Splits the session into breathing steps of at most 4 seconds in and 6 out,
+    /// shortening the last step so the total always equals <paramref name="duration"/>.
+    /// </summary>
+    public static IReadOnlyList<(string Text, int Seconds)> PlanBreaths(int duration)
+    {
+        var steps = new List<(string Text, int Seconds)>();
+        int remaining = duration;
+        bool breatheIn = true;
+
+        while (remaining > 0)
+        {
+            int length = Math.Min(breatheIn ? BreathInSeconds : BreathOutSeconds, remaining);
+            steps.Add((breatheIn ? "Breathe in..." : "Now breathe out...", length));
+            remaining -= length;
+            breatheIn = !breatheIn;
+        }
+
+        return steps;
     }
 
     protected override void PerformActivity()
     {
-        int cycleDuration = 10; // Total duration for one full breath cycle (in and out)
-        int cycles = Duration / cycleDuration; // Calculate how many cycles fit into the user-specified duration
-
-        for (int i = 0; i < cycles; i++)
+        foreach ((string text, int seconds) in PlanBreaths(Duration))
         {
-            Console.WriteLine("Breathing in...");
-            ShowCountdown(cycleDuration / 2); // Half the cycle duration for breathing in
-
-            Console.WriteLine("Breathing out...");
-            ShowCountdown(cycleDuration / 2); // Half the cycle duration for breathing out
+            Console.Write($"{text} ");
+            Animation.ShowCountdown(seconds);
+            Console.WriteLine();
         }
-    }
-
-    private void ShowCountdown(int seconds)
-    {
-        for (int i = seconds; i > 0; i--)
-        {
-            Console.Write($"\r{i} seconds remaining... "); // Use \r to return to the line start
-            Thread.Sleep(1000); // Wait for 1 second
-        }
-        Console.Write("\r                         \r"); // Clear the line after countdown
     }
 }

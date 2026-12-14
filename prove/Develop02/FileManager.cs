@@ -1,32 +1,35 @@
-using System;
-using System.IO;
-using System.Collections.Generic;
+namespace Cse210.Prove.Develop02;
 
 public class FileManager
 {
-    public void SaveJournal(string filename, List<JournalEntry> entries)
+    private const char Separator = '|';
+
+    public void SaveJournal(string filename, IEnumerable<JournalEntry> entries)
     {
-        using (StreamWriter writer = new StreamWriter(filename))
-        {
-            foreach (var entry in entries)
-            {
-                writer.WriteLine($"{entry.Date}|{entry.Promt}|{entry.Response}");
-            }
-        }
+        File.WriteAllLines(filename, entries.Select(ToLine));
     }
 
+    /// <exception cref="FileNotFoundException">The file does not exist.</exception>
     public List<JournalEntry> LoadJournal(string filename)
     {
-        List<JournalEntry> entries = new List<JournalEntry>();
-        string[] lines = File.ReadAllLines(filename);
-        foreach (string line in lines)
-        {
-            string[] parts = line.Split("|");
-            if (parts.Length == 3)
-            {
-                entries.Add(new JournalEntry(parts[1], parts[2], parts[0]));
-            }
-        }
-        return entries;
+        return File.ReadLines(filename)
+            .Select(FromLine)
+            .OfType<JournalEntry>()
+            .ToList();
+    }
+
+    public static string ToLine(JournalEntry entry)
+    {
+        // Date and prompt never contain the separator; the response may, so it goes last.
+        string response = entry.Response.ReplaceLineEndings(" ");
+        return $"{entry.Date}{Separator}{entry.Prompt}{Separator}{response}";
+    }
+
+    public static JournalEntry? FromLine(string line)
+    {
+        string[] parts = line.Split(Separator, 3);
+        return parts.Length == 3
+            ? new JournalEntry(prompt: parts[1], date: parts[0], response: parts[2])
+            : null;
     }
 }

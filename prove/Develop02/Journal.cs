@@ -1,33 +1,33 @@
-using System;
-using System.Collections.Generic;
+namespace Cse210.Prove.Develop02;
 
 public class Journal
 {
-    private List<JournalEntry> entries;
+    private List<JournalEntry> _entries = new List<JournalEntry>();
 
-    public Journal()
+    public IReadOnlyList<JournalEntry> GetEntries()
     {
-        entries = new List<JournalEntry>();
+        return _entries;
     }
 
-    public List<JournalEntry> GetEntries()
+    public void SetEntries(IEnumerable<JournalEntry> loadedEntries)
     {
-        return entries;
-    }
-
-    public void SetEntries(List<JournalEntry> loadedEntries)
-    {
-        entries = loadedEntries;
+        _entries = loadedEntries.ToList();
     }
 
     public void AddEntry(JournalEntry entry)
     {
-        entries.Add(entry);
+        _entries.Add(entry);
     }
 
     public void DisplayAllEntries()
     {
-        foreach (JournalEntry entry in entries)
+        if (_entries.Count == 0)
+        {
+            Console.WriteLine("The journal is empty.");
+            return;
+        }
+
+        foreach (JournalEntry entry in _entries)
         {
             Console.WriteLine(entry);
         }

@@ -1,53 +1,69 @@
-using System;
-using System.Threading;
+using Cse210.Common;
+
+namespace Cse210.Prove.Develop04;
 
 public abstract class Activity
 {
-    protected string Name { get; set; }
-    protected string Description { get; set; }
-    protected int Duration { get; set; }
+    public const int MinDuration = 5;
+    public const int MaxDuration = 600;
 
-    public Activity(string _name, string _description)
+    protected Activity(string name, string description)
     {
-        Name = _name;
-        Description = _description;
+        Name = name;
+        Description = description;
     }
 
+    public string Name { get; }
+
+    public string Description { get; }
+
+    /// <summary>Length of the activity in seconds.</summary>
+    public int Duration { get; private set; }
+
+    /// <summary>Runs the whole activity: welcome, duration, the activity itself and the closing message.</summary>
     public void ExecuteActivity()
     {
         DisplayStartMessage();
-        SetDuration();
+        SetDuration(ConsoleInput.ReadInt(
+            $"How long, in seconds, would you like for your session? ({MinDuration}-{MaxDuration}) ",
+            MinDuration,
+            MaxDuration));
+
+        Console.WriteLine();
+        Console.WriteLine("Get ready...");
+        Animation.ShowSpinner(3);
+        Console.WriteLine();
+
         PerformActivity();
         DisplayEndMessage();
     }
 
+    public void SetDuration(int seconds)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(seconds, MinDuration);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(seconds, MaxDuration);
+        Duration = seconds;
+    }
+
     protected virtual void DisplayStartMessage()
     {
-        Console.WriteLine($"Activity: {Name}\nDescription: {Description}");
-        Console.WriteLine("Please enter the duration of the activity in seconds:");
+        ConsoleInput.Clear();
+        Console.WriteLine($"Welcome to the {Name}.");
+        Console.WriteLine();
+        Console.WriteLine(Description);
+        Console.WriteLine();
     }
 
-    protected void SetDuration()
-    {
-        if (int.TryParse(Console.ReadLine(), out int _duration))
-        {
-            Duration = _duration;
-        }
-        else
-        {
-            Console.WriteLine("Invalid input. Setting default duration to 60 seconds.");
-            Duration = 60;
-        }
-
-        Console.WriteLine("Prepare to begin. Please get ready...");
-        Thread.Sleep(3000);
-    }
-
-    protected abstract void PerformActivity(); // To be implemented by derived classes
+    protected abstract void PerformActivity();
 
     protected virtual void DisplayEndMessage()
     {
-        Console.WriteLine($"You have completed the {Name} activity. Great job!");
-        Thread.Sleep(3000); // Pause before ending
+        Console.WriteLine();
+        Console.WriteLine("Well done!");
+        Animation.ShowSpinner(3);
+        Console.WriteLine();
+        Console.WriteLine($"You have completed another {Duration} seconds of the {Name}.");
+        Animation.ShowSpinner(3);
+        Console.WriteLine();
     }
 }

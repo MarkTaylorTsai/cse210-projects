@@ -1,27 +1,43 @@
-using System;
+using System.Text.Json.Serialization;
 
-public class CheckGoal : GoalBase
+namespace Cse210.Prove.Develop05.Models;
+
+/// <summary>A goal done a set number of times, with a bonus on the last one.</summary>
+public class ChecklistGoal : GoalBase
 {
-    public int TargetCount { get; private set; }
-    public int CurrentCount { get; private set; }
-    private int BonusPoints;
-
-    public CheckGoal(string name, int targetCount, int bonusPoints) : base(name)
+    [JsonConstructor]
+    public ChecklistGoal(string name, string description, int points, int targetCount, int bonusPoints, int currentCount = 0)
+        : base(name, description, points)
     {
+        ArgumentOutOfRangeException.ThrowIfLessThan(targetCount, 1);
+        ArgumentOutOfRangeException.ThrowIfNegative(bonusPoints);
+        ArgumentOutOfRangeException.ThrowIfNegative(currentCount);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(currentCount, targetCount);
+
         TargetCount = targetCount;
         BonusPoints = bonusPoints;
+        CurrentCount = currentCount;
     }
 
-    public override void EarnPoints(int pointsEarned)
+    public int TargetCount { get; }
+
+    public int BonusPoints { get; }
+
+    public int CurrentCount { get; private set; }
+
+    [JsonIgnore]
+    public override bool IsComplete => CurrentCount >= TargetCount;
+
+    public override int RecordEvent()
     {
-        CurrentCount++;
-        Points += pointsEarned; Console.WriteLine($"Progress for {Name}: {CurrentCount}/{TargetCount}. Earned {pointsEarned} points. Total points: {Points}");
-
-        if (CurrentCount == TargetCount)
+        if (IsComplete)
         {
-            Points += BonusPoints;
-            Console.WriteLine($"Completed {Name}! Earned bonus {BonusPoints} points. Total points: {Points}");
+            return 0;
         }
+
+        CurrentCount++;
+        return IsComplete ? Points + BonusPoints : Points;
     }
 
+    public override string GetDetails() => $"{base.GetDetails()} -- Currently completed: {CurrentCount}/{TargetCount}";
 }

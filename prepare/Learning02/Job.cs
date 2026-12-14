@@ -1,5 +1,4 @@
-using System;
-
+namespace Cse210.Prepare.Learning02;
 
 public class Job
 {
@@ -7,11 +6,10 @@ public class Job
     public string _jobTitle = "";
     public int _startYear = 0;
     public int _endYear = 0;
-    public Job()
+    public string GetDisplayText() => $"{_jobTitle} ({_company}) {_startYear}-{_endYear}";
+
+    public void Display()
     {
-    }
-    public void _Display()
-    {
-        Console.WriteLine($"{_jobTitle} ({_company}) {_startYear}-{_endYear}");
+        Console.WriteLine(GetDisplayText());
     }
 }

@@ -1,26 +1,29 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prove.Develop02;
+
+internal static class Program
 {
-    static Journal journal = new Journal();
-    static FileManager fileManager = new FileManager();
-    static PromptManager promptManager = new PromptManager();
+    private static readonly Journal Journal = new Journal();
+    private static readonly FileManager FileManager = new FileManager();
+    private static readonly PromptManager PromptManager = new PromptManager();
 
-    static void Main(string[] args)
+    private static void Main()
     {
+        Console.WriteLine("Welcome to the journal program!");
+
         bool running = true;
         while (running)
         {
-            Console.WriteLine("Welcome to the journal program!");
+            Console.WriteLine();
             Console.WriteLine("Please select one of the following choices:");
             Console.WriteLine("1. Write");
             Console.WriteLine("2. Display");
             Console.WriteLine("3. Load");
             Console.WriteLine("4. Save");
             Console.WriteLine("5. Quit");
-            Console.WriteLine("What would you like to do?");
 
-            switch (Console.ReadLine())
+            switch (ConsoleInput.ReadLine("What would you like to do? ").Trim())
             {
                 case "1":
                     WriteNewEntry();
@@ -44,34 +47,45 @@ class Program
         }
     }
 
-    static void WriteNewEntry()
+    private static void WriteNewEntry()
     {
-        string prompt = promptManager.GetRandomPromt();
+        string prompt = PromptManager.GetRandomPrompt();
         Console.WriteLine($"Today's prompt: {prompt}");
-        Console.Write("Your response: ");
-        string response = Console.ReadLine();
+        string response = ConsoleInput.ReadLine("Your response: ");
         string date = DateTime.Now.ToShortDateString();
-        journal.AddEntry(new JournalEntry(prompt, response, date));
+        Journal.AddEntry(new JournalEntry(prompt, date, response));
     }
 
-    static void DisplayJournal()
+    private static void DisplayJournal()
     {
-        Console.WriteLine("Journal Entries: ");
-        journal.DisplayAllEntries();
+        Console.WriteLine("Journal Entries:");
+        Journal.DisplayAllEntries();
     }
 
-    static void SaveJournal()
+    private static void SaveJournal()
     {
-        Console.WriteLine("Enter filename to save: ");
-        string filename = Console.ReadLine();
-        fileManager.SaveJournal(filename, journal.GetEntries());
-        Console.WriteLine("Journal saved successfully.");
+        string filename = ConsoleInput.ReadLine("Enter filename to save: ").Trim();
+        try
+        {
+            FileManager.SaveJournal(filename, Journal.GetEntries());
+            Console.WriteLine("Journal saved successfully.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
+        {
+            Console.WriteLine($"Could not save the journal: {ex.Message}");
+        }
     }
 
-    static void LoadJournal()
+    private static void LoadJournal()
     {
-        Console.WriteLine("Enter filename to load: ");
-        string filename = Console.ReadLine();
-        journal.SetEntries(fileManager.LoadJournal(filename));
+        string filename = ConsoleInput.ReadLine("Enter filename to load: ").Trim();
+        if (!File.Exists(filename))
+        {
+            Console.WriteLine($"Could not find the file \"{filename}\".");
+            return;
+        }
+
+        Journal.SetEntries(FileManager.LoadJournal(filename));
+        Console.WriteLine($"Loaded {Journal.GetEntries().Count} entries.");
     }
 }
