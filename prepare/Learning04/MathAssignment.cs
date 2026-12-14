@@ -1,3 +1,5 @@
+namespace Cse210.Prepare.Learning04;
+
 public class MathAssignment : Assignment
 {
     private string textbookSection;
@@ -14,5 +16,4 @@ public class MathAssignment : Assignment
     {
         return $"Section {textbookSection} Problems {problems}";
     }
-
 }

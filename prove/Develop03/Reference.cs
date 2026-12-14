@@ -1,10 +1,7 @@
+namespace Cse210.Prove.Develop03;
+
 public class Reference
 {
-    public string Book { get; private set; }
-    public int Chapter { get; private set; }
-    public int StartVerse { get; private set; }
-    public int? EndVerse { get; private set; } // Corrected to PascalCase
-
     public Reference(string book, int chapter, int startVerse)
     {
         Book = book;
@@ -14,18 +11,28 @@ public class Reference
     }
 
     public Reference(string book, int chapter, int startVerse, int endVerse)
+        : this(book, chapter, startVerse)
     {
-        Book = book;
-        Chapter = chapter;
-        StartVerse = startVerse;
-        EndVerse = endVerse; // Corrected to PascalCase
+        if (endVerse < startVerse)
+        {
+            throw new ArgumentOutOfRangeException(nameof(endVerse), "The end verse cannot come before the start verse.");
+        }
+
+        EndVerse = endVerse == startVerse ? null : endVerse;
     }
+
+    public string Book { get; }
+
+    public int Chapter { get; }
+
+    public int StartVerse { get; }
+
+    public int? EndVerse { get; }
 
     public override string ToString()
     {
-        if (EndVerse.HasValue)
-            return $"{Book} {Chapter}:{StartVerse}-{EndVerse}";
-        else
-            return $"{Book} {Chapter}:{StartVerse}";
+        return EndVerse.HasValue
+            ? $"{Book} {Chapter}:{StartVerse}-{EndVerse}"
+            : $"{Book} {Chapter}:{StartVerse}";
     }
 }

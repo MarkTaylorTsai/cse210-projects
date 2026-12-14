@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Prepare.Learning03;
 
 public class Fraction
 {
@@ -20,7 +20,7 @@ public class Fraction
     public Fraction(int top, int bottom)
     {
         _topNumber = top;
-        _bottomNumber = bottom;
+        SetBottom(bottom);
     }
 
     public void SetTop(int top)
@@ -35,6 +35,11 @@ public class Fraction
 
     public void SetBottom(int bottom)
     {
+        if (bottom == 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(bottom), "The bottom number cannot be zero.");
+        }
+
         _bottomNumber = bottom;
     }
 
@@ -45,7 +50,7 @@ public class Fraction
 
     public string GetFractionString()
     {
-        return $"{_topNumber} / {_bottomNumber}";
+        return $"{_topNumber}/{_bottomNumber}";
     }
 
     public double GetDecimalValue()

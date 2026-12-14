@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Prepare.Learning05;
 
 public abstract class Shape
 {

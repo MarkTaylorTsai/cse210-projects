@@ -51,6 +51,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "sandbox", "sandbox", "{E64A
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Sandbox", "sandbox\Sandbox\Sandbox.csproj", "{0213E0AF-DF46-460B-9C1F-41A2E3D5C5D8}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{75B34F46-F05C-4FFC-B3D9-37BD0A30B809}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Cse210.Projects.Tests", "tests\Cse210.Projects.Tests\Cse210.Projects.Tests.csproj", "{CB7D8072-539D-40D5-AE2A-5254670C6880}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -133,6 +137,10 @@ Global
 		{0213E0AF-DF46-460B-9C1F-41A2E3D5C5D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0213E0AF-DF46-460B-9C1F-41A2E3D5C5D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0213E0AF-DF46-460B-9C1F-41A2E3D5C5D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CB7D8072-539D-40D5-AE2A-5254670C6880}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CB7D8072-539D-40D5-AE2A-5254670C6880}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CB7D8072-539D-40D5-AE2A-5254670C6880}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CB7D8072-539D-40D5-AE2A-5254670C6880}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -157,6 +165,7 @@ Global
 		{BEA27A0B-BEBB-4047-BE2D-80DE01223294} = {92225D4E-469E-4188-9F91-E954090A24EF}
 		{7E13BF6E-3DEC-4E89-A2A8-BA0A875F4A49} = {92225D4E-469E-4188-9F91-E954090A24EF}
 		{0213E0AF-DF46-460B-9C1F-41A2E3D5C5D8} = {E64A7196-E334-4985-9566-4A62A755D9FD}
+		{CB7D8072-539D-40D5-AE2A-5254670C6880} = {75B34F46-F05C-4FFC-B3D9-37BD0A30B809}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {D2D1BF8D-4D5E-4DA4-B07F-596C6F9E4E17}

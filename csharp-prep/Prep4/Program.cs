@@ -1,40 +1,45 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prep.Prep4;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        int number = 0;
-        List<int> numbers = new List<int>();
+        Console.WriteLine("Enter a list of numbers, type 0 when finished.");
+
+        var numbers = new List<int>();
         while (true)
         {
-            Console.WriteLine(" Enter a list of numbers, type 0 when finished.");
-            number = int.Parse(Console.ReadLine());
+            int number = ConsoleInput.ReadInt("Enter number: ");
             if (number == 0)
             {
                 break;
             }
+
             numbers.Add(number);
         }
-        int sum = 0;
-        float ave = 0;
-        for (int i = 0; i < numbers.Count; i++)
+
+        if (numbers.Count == 0)
         {
-            sum += numbers[i];
-            ave = sum / numbers.Count;
-        };
-        int max = 0;
-        foreach (int num in numbers)
-        {
-            if (num > max)
-            {
-                max = num;
-            }
+            Console.WriteLine("No numbers were entered.");
+            return;
         }
 
-        Console.WriteLine($"The sum is: {sum}");
-        Console.WriteLine($"The average is: {ave}");
-        Console.WriteLine($"The largest number is: {max}");
+        Console.WriteLine($"The sum is: {ListMath.Sum(numbers)}");
+        Console.WriteLine($"The average is: {ListMath.Average(numbers):0.###}");
+        Console.WriteLine($"The largest number is: {ListMath.Largest(numbers)}");
 
+        int? smallestPositive = ListMath.SmallestPositive(numbers);
+        if (smallestPositive.HasValue)
+        {
+            Console.WriteLine($"The smallest positive number is: {smallestPositive}");
+        }
+
+        Console.WriteLine("The sorted list is:");
+        foreach (int value in numbers.Order())
+        {
+            Console.WriteLine(value);
+        }
     }
 }

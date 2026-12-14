@@ -1,4 +1,4 @@
-using System;
+namespace Cse210.Prepare.Learning02;
 
 public class Resume
 {
@@ -8,17 +8,19 @@ public class Resume
     {
         _name = name;
     }
-    public void addJob(Job job)
+
+    public void AddJob(Job job)
     {
         _jobs.Add(job);
     }
 
-    public void _Display()
+    public void Display()
     {
-        Console.WriteLine($"{_name}");
+        Console.WriteLine($"Name: {_name}");
+        Console.WriteLine("Jobs:");
         foreach (Job job in _jobs)
         {
-            job._Display();
+            job.Display();
         }
     }
 }

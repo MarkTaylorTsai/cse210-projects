@@ -1,8 +1,8 @@
-using System;
+namespace Cse210.Prepare.Learning03;
 
-class Program
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         Fraction cool = new Fraction();
         Fraction fra1 = new Fraction(5);
@@ -18,6 +18,4 @@ class Program
         Console.WriteLine(fra3.GetFractionString());
         Console.WriteLine(fra3.GetDecimalValue());
     }
-
-
 }

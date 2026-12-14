@@ -1,8 +1,8 @@
-using System;
-using System.Collections.Generic;
-class Program
+namespace Cse210.Prepare.Learning05;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
         List<Shape> shapes = new List<Shape>
         {
@@ -13,7 +13,7 @@ class Program
 
         foreach (Shape shape in shapes)
         {
-            Console.WriteLine($"Shape color: {shape.GetColor()}, Area: {shape.GetArea()}");
+            Console.WriteLine($"Shape color: {shape.GetColor()}, Area: {shape.GetArea():0.##}");
         }
     }
 }

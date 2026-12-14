@@ -1,41 +1,24 @@
-using System;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prep.Prep5;
+
+internal static class Program
 {
-    static void Main(string[] args)
-    {
-        DisplayResult();
-    }
-
-    static void DisplayWelcome()
-    {
-        Console.WriteLine("Welcome to the program!");
-    }
-    static string PromptUserName()
-    {
-
-        Console.Write("Please enter your name: ");
-        string name = Console.ReadLine();
-        return name;
-
-    }
-    static int PromptUserNumber()
-    {
-        Console.WriteLine("Please enter your favorite number: ");
-        int num = int.Parse(Console.ReadLine());
-        return num;
-    }
-    static int SquareNumber(int number)
-    {
-        int sqr = number * number;
-        return sqr;
-    }
-    static void DisplayResult()
+    private static void Main()
     {
         DisplayWelcome();
         string name = PromptUserName();
-        int sqr = SquareNumber(PromptUserNumber());
-        Console.WriteLine($"Brother {name}, the square of your number is {sqr}");
+        int number = PromptUserNumber();
+        long square = Squares.SquareNumber(number);
+        DisplayResult(name, square);
     }
-}
 
+    private static void DisplayWelcome() => Console.WriteLine("Welcome to the program!");
+
+    private static string PromptUserName() => ConsoleInput.ReadLine("Please enter your name: ").Trim();
+
+    private static int PromptUserNumber() => ConsoleInput.ReadInt("Please enter your favorite number: ");
+
+    private static void DisplayResult(string name, long square) =>
+        Console.WriteLine($"Brother {name}, the square of your number is {square}");
+}

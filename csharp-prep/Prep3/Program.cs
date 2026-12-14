@@ -1,27 +1,24 @@
-using System;
-using System.Formats.Asn1;
+using Cse210.Common;
 
-class Program
+namespace Cse210.Prep.Prep3;
+
+internal static class Program
 {
-    static void Main(string[] args)
+    private static void Main()
     {
-        Random numGenerator = new Random();
-        int number = numGenerator.Next(1, 99);
-        int answerInt = 0;
-        while (!(answerInt == number))
+        bool playAgain = true;
+        while (playAgain)
         {
-            Console.Write("What is the magic number? ");
-            string answer = Console.ReadLine();
-            answerInt = int.Parse(answer);
-            if (number > answerInt)
+            var game = new MagicNumberGame(Random.Shared.Next(MagicNumberGame.Min, MagicNumberGame.Max + 1));
+
+            while (!game.IsWon)
             {
-                Console.WriteLine("Higher");
+                int guess = ConsoleInput.ReadInt("What is the magic number? ", MagicNumberGame.Min, MagicNumberGame.Max);
+                Console.WriteLine(game.Guess(guess));
             }
-            else
-            {
-                Console.WriteLine("Lower");
-            }
+
+            Console.WriteLine($"You took {game.Guesses} {(game.Guesses == 1 ? "guess" : "guesses")}.");
+            playAgain = ConsoleInput.ReadLine("Play again? (yes/no) ").Trim().StartsWith('y');
         }
-        Console.WriteLine("You guessed it!");
     }
 }
